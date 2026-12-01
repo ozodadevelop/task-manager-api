@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: task-manager-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/task_manager}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8080
+
+jwt:
+  # Base64 key (kamida 256 bit). Productionda environment variable orqali bering!
+  secret: ${JWT_SECRET:TeWHEkIFATuZ8ve/nG7BLVWKnQDbzZW+ILjsSYAJbVQ=}
+  expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+
+# Ilova ishga tushganda shu ma'lumotlar bilan ADMIN yaratiladi (agar mavjud bo'lmasa)
+app:
+  admin:
+    email: ${ADMIN_EMAIL:admin@taskmanager.uz}
+    password: ${ADMIN_PASSWORD:admin123}
