@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- ============ AUTH (login / register) ============ -->
+<section id="auth-view" class="auth-wrap hidden">
+    <div class="auth-card">
+        <div class="brand">
+            <span class="brand-logo">✓</span>
+            <span>Task Manager</span>
+        </div>
+        <p class="muted center">Vazifalaringizni bir joyda boshqaring</p>
+
+        <div class="auth-tabs">
+            <button class="auth-tab active" data-auth-tab="login">Kirish</button>
+            <button class="auth-tab" data-auth-tab="register">Ro'yxatdan o'tish</button>
+        </div>
+
+        <form id="login-form" class="form">
+            <label>Email
+                <input type="email" name="email" required placeholder="ali@mail.uz">
+            </label>
+            <label>Parol
+                <input type="password" name="password" required placeholder="••••••">
+            </label>
+            <button type="submit" class="btn btn-primary btn-block">Kirish</button>
+            <p class="hint">Admin: <code>admin@taskmanager.uz</code> / <code>admin123</code></p>
+        </form>
+
+        <form id="register-form" class="form hidden">
+            <label>To'liq ism
+                <input type="text" name="fullName" required placeholder="Ali Valiyev">
+                <small class="field-error" data-field="fullName"></small>
+            </label>
+            <label>Email
+                <input type="email" name="email" required placeholder="ali@mail.uz">
+                <small class="field-error" data-field="email"></small>
+            </label>
+            <label>Parol
+                <input type="password" name="password" required minlength="6" placeholder="Kamida 6 belgi">
+                <small class="field-error" data-field="password"></small>
+            </label>
+            <button type="submit" class="btn btn-primary btn-block">Ro'yxatdan o'tish</button>
+        </form>
+    </div>
+</section>
+
+<!-- ============ APP ============ -->
+<div id="app-view" class="hidden">
+    <header class="topbar">
+        <div class="brand small">
+            <span class="brand-logo">✓</span>
+            <span>Task Manager</span>
+        </div>
+        <nav class="nav">
+            <button class="nav-link active" data-view="tasks">Mening tasklarim</button>
+            <button class="nav-link hidden" data-view="admin" id="admin-nav">Admin panel</button>
+        </nav>
+        <div class="user-box">
+            <span id="user-email"></span>
+            <span id="user-role" class="badge"></span>
+            <button id="logout-btn" class="btn btn-ghost">Chiqish</button>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- ---------- MY TASKS ---------- -->
+        <section id="tasks-view">
+            <div class="stats" id="stats"></div>
+
+            <div class="toolbar">
+                <div class="filters">
+                    <select id="f-status">
+                        <option value="">Barcha statuslar</option>
+                        <option value="TODO">To Do</option>
+                        <option value="IN_PROGRESS">In Progress</option>
+                        <option value="DONE">Done</option>
+                    </select>
+                    <select id="f-priority">
+                        <option value="">Barcha prioritetlar</option>
+                        <option value="HIGH">High</option>
+                        <option value="MEDIUM">Medium</option>
+                        <option value="LOW">Low</option>
+                    </select>
+                    <select id="f-sort">
+                        <option value="createdAt,desc">Eng yangilari</option>
+                        <option value="createdAt,asc">Eng eskilari</option>
+                        <option value="dueDate,asc">Muddati yaqin</option>
+                        <option value="title,asc">Nomi (A-Z)</option>
+                    </select>
+                </div>
+                <button id="new-task-btn" class="btn btn-primary">+ Yangi task</button>
+            </div>
+
+            <div id="task-list" class="task-grid"></div>
+            <div id="task-pagination" class="pagination"></div>
+        </section>
+
+        <!-- ---------- ADMIN ---------- -->
+        <section id="admin-view" class="hidden">
+            <div class="sub-tabs">
+                <button class="sub-tab active" data-admin-tab="users">Foydalanuvchilar</button>
+                <button class="sub-tab" data-admin-tab="all-tasks">Barcha tasklar</button>
+            </div>
+
+            <div id="admin-users" class="card">
+                <table class="table">
+                    <thead>
+                    <tr><th>ID</th><th>Ism</th><th>Email</th><th>Rol</th><th>Ro'yxatdan o'tgan</th><th></th></tr>
+                    </thead>
+                    <tbody id="users-tbody"></tbody>
+                </table>
+                <div id="users-pagination" class="pagination"></div>
+            </div>
+
+            <div id="admin-tasks" class="card hidden">
+                <div class="filters pad">
+                    <select id="af-status">
+                        <option value="">Barcha statuslar</option>
+                        <option value="TODO">To Do</option>
+                        <option value="IN_PROGRESS">In Progress</option>
+                        <option value="DONE">Done</option>
+                    </select>
+                    <select id="af-priority">
+                        <option value="">Barcha prioritetlar</option>
+                        <option value="HIGH">High</option>
+                        <option value="MEDIUM">Medium</option>
+                        <option value="LOW">Low</option>
+                    </select>
+                </div>
+                <table class="table">
+                    <thead>
+                    <tr><th>ID</th><th>Sarlavha</th><th>Egasi</th><th>Status</th><th>Prioritet</th><th>Muddat</th></tr>
+                    </thead>
+                    <tbody id="all-tasks-tbody"></tbody>
+                </table>
+                <div id="all-tasks-pagination" class="pagination"></div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- ============ TASK MODAL ============ -->
+<div id="task-modal" class="modal hidden">
+    <div class="modal-box">
+        <div class="modal-head">
+            <h3 id="modal-title">Yangi task</h3>
+            <button class="icon-btn" data-close-modal>✕</button>
+        </div>
+        <form id="task-form" class="form">
+            <input type="hidden" name="id">
+            <label>Sarlavha *
+                <input type="text" name="title" required maxlength="255" placeholder="Masalan: JWT ni o'rganish">
+                <small class="field-error" data-field="title"></small>
+            </label>
+            <label>Tavsif
+                <textarea name="description" rows="3" maxlength="1000" placeholder="Qo'shimcha ma'lumot..."></textarea>
+                <small class="field-error" data-field="description"></small>
+            </label>
+            <div class="row">
+                <label>Status
+                    <select name="status">
+                        <option value="TODO">To Do</option>
+                        <option value="IN_PROGRESS">In Progress</option>
+                        <option value="DONE">Done</option>
+                    </select>
+                </label>
+                <label>Prioritet
+                    <select name="priority">
+                        <option value="LOW">Low</option>
+                        <option value="MEDIUM" selected>Medium</option>
+                        <option value="HIGH">High</option>
+                    </select>
+                </label>
+                <label>Muddat
+                    <input type="date" name="dueDate">
+                    <small class="field-error" data-field="dueDate"></small>
+                </label>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-ghost" data-close-modal>Bekor qilish</button>
+                <button type="submit" class="btn btn-primary">Saqlash</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ============ CONFIRM MODAL ============ -->
+<div id="confirm-modal" class="modal hidden">
+    <div class="modal-box small">
+        <h3>Ishonchingiz komilmi?</h3>
+        <p id="confirm-text" class="muted"></p>
+        <div class="modal-actions">
+            <button class="btn btn-ghost" id="confirm-no">Yo'q</button>
+            <button class="btn btn-danger" id="confirm-yes">Ha, o'chirish</button>
+        </div>
+    </div>
+</div>
+
+<div id="toasts" class="toasts"></div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>

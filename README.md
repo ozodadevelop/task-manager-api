@@ -2,6 +2,14 @@
 
 Spring Boot, PostgreSQL va JWT autentifikatsiya asosidagi REST API. Foydalanuvchilar o'z vazifalarini (task) yaratadi, filtrlaydi va boshqaradi; ADMIN esa barcha foydalanuvchi va tasklarni boshqaradi.
 
+## Ko'rinishi
+
+Ilovani ishga tushirib, brauzerda http://localhost:8080 ni oching.
+
+| Tasklar | Admin panel |
+|---|---|
+| ![Tasklar](screenshots/2-tasks.png) | ![Admin](screenshots/4-admin-users.png) |
+
 ## Texnologiyalar
 
 - Java 21, Spring Boot 3.4
@@ -10,6 +18,7 @@ Spring Boot, PostgreSQL va JWT autentifikatsiya asosidagi REST API. Foydalanuvch
 - Bean Validation, Lombok
 - Swagger UI (springdoc-openapi)
 - JUnit 5, Mockito
+- Frontend: HTML, CSS, vanilla JavaScript (fetch API), Spring Boot `static` papkasidan beriladi
 
 ## Arxitektura
 
@@ -38,7 +47,8 @@ Ma'lumotlar modeli: `User (1) ---- (*) Task`
    ```bash
    ./mvnw spring-boot:run   # yoki: mvn spring-boot:run
    ```
-4. Swagger UI: http://localhost:8080/swagger-ui/index.html
+4. Frontend: http://localhost:8080  
+   Swagger UI: http://localhost:8080/swagger-ui/index.html
 
 Ilova birinchi marta ishga tushganda ADMIN user yaratiladi (default: `admin@taskmanager.uz` / `admin123`).
 
